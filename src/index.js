@@ -71,14 +71,39 @@ topMenuEl.addEventListener('click', function (e) {
     if (e.target == topMenuLinks[i]) {
       if (topMenuLinks[i].classList != "active") {
         let classEl = document.getElementsByClassName('active')
-        if (classEl.length == 0) {
-          topMenuLinks[i].classList.add('active')
+        if (menuLinks[i].href == '#') {
+          if (classEl.length == 0) {
+            topMenuLinks[i].classList.add('active')
+            subMenuEl.style.top = "100%"
+            menuLinks[i].subLinks.forEach(function (link) {
+              const anchor = document.createElement("a");
+              anchor.setAttribute("href", link.href);
+              anchor.textContent = link.text;
+              subMenuEl.appendChild(anchor);
+            });
+          } else {
+            while (subMenuEl.firstChild) {
+              subMenuEl.removeChild(subMenuEl.lastChild);
+            }
+            classEl[0].classList.remove('active')
+            topMenuLinks[i].classList.add('active')
+            subMenuEl.style.top = "100%"
+            menuLinks[i].subLinks.forEach(function (link) {
+              const anchor = document.createElement("a");
+              anchor.setAttribute("href", link.href);
+              anchor.textContent = link.text;
+              subMenuEl.appendChild(anchor);
+            });
+          }
         } else {
-          classEl[0].classList.remove('active')
-          topMenuLinks[i].classList.add('active')
+          subMenuEl.style.top = "0"
         }
       } else {
         topMenuLinks[i].classList.remove('active');
+        subMenuEl.style.top = "0"
+        while (subMenuEl.firstChild) {
+          subMenuEl.removeChild(subMenuEl.lastChild);
+        }
       }
       break;
     } else if (i == topMenuLinks.length && e.target != topMenuLinks[i]) {
