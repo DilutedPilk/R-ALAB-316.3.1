@@ -67,13 +67,24 @@ console.log(topMenuLinks)
 
 topMenuEl.addEventListener('click', function (e) {
   e.preventDefault();
-  for (let i = 0; i <= topMenuLinks.length; i++){
-    if (e.target == topMenuLinks[i]){
+  for (let i = 0; i <= topMenuLinks.length; i++) {
+    if (e.target == topMenuLinks[i]) {
+      if (topMenuLinks[i].classList != "active") {
+        let classEl = document.getElementsByClassName('active')
+        if (classEl.length == 0) {
+          topMenuLinks[i].classList.add('active')
+        } else {
+          classEl[0].classList.remove('active')
+          topMenuLinks[i].classList.add('active')
+        }
+      } else {
+        topMenuLinks[i].classList.remove('active');
+      }
       break;
-    } else if (i == topMenuLinks.length && e.target != topMenuLinks[i]){
+    } else if (i == topMenuLinks.length && e.target != topMenuLinks[i]) {
       return;
     }
+
   }
-  console.log(e);
 })
 
